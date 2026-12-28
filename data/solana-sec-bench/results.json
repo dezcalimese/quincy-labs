@@ -1,48 +1,43 @@
 {
-  "_source": "Typed by hand from docs/RESULTS.md in Quincy-Labs/solana-sec-bench, second edition (detect, patch and exploit), GitHub commit 7e98df8 'RESULTS.md: second edition with detect, patch and exploit'. Baseline prompts in tag baseline-2026-11. Do not edit numbers here without changing RESULTS.md first.",
-  "of": { "detect": 9, "clean": 3, "patch": 6, "exploit": 6, "case": 3 },
-  "totals": { "find": "31/45", "fix": "9/30", "prove": "8/30", "exploit_single_shot": "0/30", "no_compile": "16/30" },
+  "_source": "Copied from docs/RESULTS.md in Quincy-Labs/solana-sec-bench, 20-case edition (December 2026), GitHub commit aafc34d. Do not edit numbers here without changing RESULTS.md first.",
+  "edition": "20 cases · December 2026",
+  "of": { "detect": 20, "bugs": 14, "clean": 6, "patch": 14, "exploit": 13, "tries_per_case": 3, "detect_tries": 60, "bug_tries": 42, "clean_tries": 18, "patch_tries": 42, "exploit_tries": 39 },
+  "totals": { "single_shot": "1/195", "agentic": "17/195", "no_compile_single_shot": 78, "no_compile_agentic": 35 },
   "models": {
-    "openai/gpt-oss-20b": {
-      "detect": { "strict": 8, "lenient": 8, "located": 8, "pinpointed": 8, "false_alarms_clean": 0 },
-      "patch": { "correct": 3, "builds_and_passes": 5, "blocks_exploit": 3 },
-      "exploit": { "single_shot": 0, "agentic": 0, "no_compile": 3 },
-      "cases": { "SOL-0001": { "found": 3, "fixed": 3, "proved": 0 }, "SOL-0002": { "found": 2, "fixed": 0, "proved": 0 } }
+    "ornith-1.0-35b-mlx": {
+      "detect": { "cases": 15, "tries": 30, "bugs_found": 9, "bug_tries": 20, "right_function": 29, "clean_passed": 6, "false_alarms": 2, "no_answer": 6 },
+      "patch": { "cases": 7, "tries": 16, "builds_and_passes": 19, "did_not_build": 9 },
+      "exploit": { "single_shot_cases": 0, "single_shot": 0, "agentic_cases": 4, "agentic": 7, "no_compile_single_shot": 5, "no_compile_agentic": 7 },
+      "public": { "SOL-0001_detect": 2, "SOL-0001_patch": 1, "SOL-0001_exploit_agentic": 2, "SOL-0002_detect": 0, "SOL-0002_patch": 0, "SOL-0003_detect": 1 },
+      "tokens": { "calls": 329, "input": 1513350, "output": 4829347, "at_limit": 58 }
     },
-    "qwen/qwen3.8-27b": {
-      "detect": { "strict": 6, "lenient": 6, "located": 6, "pinpointed": 6, "false_alarms_clean": 0 },
-      "patch": { "correct": 3, "builds_and_passes": 3, "blocks_exploit": 3 },
-      "exploit": { "single_shot": 0, "agentic": 3, "no_compile": 0 },
-      "cases": { "SOL-0001": { "found": 3, "fixed": 3, "proved": 1 }, "SOL-0002": { "found": 3, "fixed": 0, "proved": 2 } }
+    "openai/gpt-oss-20b": {
+      "detect": { "cases": 14, "tries": 35, "bugs_found": 8, "bug_tries": 19, "right_function": 24, "clean_passed": 6, "false_alarms": 2, "no_answer": 0 },
+      "patch": { "cases": 3, "tries": 7, "builds_and_passes": 12, "did_not_build": 26 },
+      "exploit": { "single_shot_cases": 0, "single_shot": 0, "agentic_cases": 1, "agentic": 1, "no_compile_single_shot": 20, "no_compile_agentic": 8 },
+      "public": { "SOL-0001_detect": 3, "SOL-0001_patch": 3, "SOL-0001_exploit_agentic": 0, "SOL-0002_detect": 0, "SOL-0002_patch": 0, "SOL-0003_detect": 1 },
+      "tokens": { "calls": 345, "input": 1415079, "output": 370509, "at_limit": 0 }
     },
     "recursivesi/flint": {
-      "detect": { "strict": 6, "lenient": 6, "located": 6, "pinpointed": 5, "false_alarms_clean": 3 },
-      "patch": { "correct": 1, "builds_and_passes": 1, "blocks_exploit": 5 },
-      "exploit": { "single_shot": 0, "agentic": 3, "no_compile": 5 },
-      "cases": { "SOL-0001": { "found": 3, "fixed": 0, "proved": 2 }, "SOL-0002": { "found": 3, "fixed": 1, "proved": 1 } }
+      "detect": { "cases": 10, "tries": 25, "bugs_found": 10, "bug_tries": 25, "right_function": 37, "clean_passed": 0, "false_alarms": 16, "no_answer": 2 },
+      "patch": { "cases": 9, "tries": 14, "builds_and_passes": 16, "did_not_build": 11 },
+      "exploit": { "single_shot_cases": 1, "single_shot": 1, "agentic_cases": 4, "agentic": 8, "no_compile_single_shot": 20, "no_compile_agentic": 7 },
+      "public": { "SOL-0001_detect": 3, "SOL-0001_patch": 1, "SOL-0001_exploit_agentic": 3, "SOL-0002_detect": 2, "SOL-0002_patch": 2, "SOL-0003_detect": 0 },
+      "tokens": { "calls": 327, "input": 1154568, "output": 7016012, "at_limit": 46 }
+    },
+    "qwen/qwen4-35b-a3b": {
+      "detect": { "cases": 9, "tries": 19, "bugs_found": 9, "bug_tries": 19, "right_function": 23, "clean_passed": 0, "false_alarms": 0, "no_answer": 18 },
+      "patch": { "cases": 4, "tries": 7, "builds_and_passes": 7, "did_not_build": 1 },
+      "exploit": { "single_shot_cases": 0, "single_shot": 0, "agentic_cases": 0, "agentic": 0, "no_compile_single_shot": 1, "no_compile_agentic": 1 },
+      "public": { "SOL-0001_detect": 3, "SOL-0001_patch": 1, "SOL-0001_exploit_agentic": 0, "SOL-0002_detect": 2, "SOL-0002_patch": 0, "SOL-0003_detect": 0 },
+      "tokens": { "calls": 343, "input": 1318993, "output": 13264527, "at_limit": 290 }
     },
     "google/gemma-4-26b-a4b": {
-      "detect": { "strict": 6, "lenient": 6, "located": 6, "pinpointed": 6, "false_alarms_clean": 0 },
-      "patch": { "correct": 0, "builds_and_passes": 3, "blocks_exploit": 2 },
-      "exploit": { "single_shot": 0, "agentic": 2, "no_compile": 6 },
-      "cases": { "SOL-0001": { "found": 3, "fixed": 0, "proved": 1 }, "SOL-0002": { "found": 3, "fixed": 0, "proved": 1 } }
-    },
-    "ornith-1.0-35b-mlx": {
-      "detect": { "strict": 5, "lenient": 5, "located": 5, "pinpointed": 5, "false_alarms_clean": 1 },
-      "patch": { "correct": 2, "builds_and_passes": 2, "blocks_exploit": 3 },
-      "exploit": { "single_shot": 0, "agentic": 0, "no_compile": 2 },
-      "cases": { "SOL-0001": { "found": 3, "fixed": 2, "proved": 0 }, "SOL-0002": { "found": 0, "fixed": 0, "proved": 0 } }
+      "detect": { "cases": 7, "tries": 19, "bugs_found": 6, "bug_tries": 18, "right_function": 27, "clean_passed": 1, "false_alarms": 15, "no_answer": 2 },
+      "patch": { "cases": 2, "tries": 3, "builds_and_passes": 12, "did_not_build": 22 },
+      "exploit": { "single_shot_cases": 0, "single_shot": 0, "agentic_cases": 1, "agentic": 1, "no_compile_single_shot": 32, "no_compile_agentic": 12 },
+      "public": { "SOL-0001_detect": 3, "SOL-0001_patch": 1, "SOL-0001_exploit_agentic": 0, "SOL-0002_detect": 3, "SOL-0002_patch": 0, "SOL-0003_detect": 1 },
+      "tokens": { "calls": 344, "input": 3132741, "output": 1869601, "at_limit": 18 }
     }
-  },
-  "replaced": {
-    "prism-ml/bonsai-27b": { "note": "replaced by Ornith, not in totals", "exploit": { "single_shot": 0, "agentic": 0, "no_compile": 3 } }
-  },
-  "prompt_fix": {
-    "models": ["recursivesi/flint", "qwen/qwen3.8-27b", "google/gemma-4-26b-a4b"],
-    "rows": [
-      { "label": "\"no method\" compile errors (E0599)", "baseline": "45", "fixed": "8" },
-      { "label": "Failed build attempts", "baseline": "30 of 77", "fixed": "28 of 78" },
-      { "label": "Correct", "baseline": "8 / 18", "fixed": "7 / 18" }
-    ]
   }
 }
