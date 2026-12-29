@@ -13,14 +13,40 @@
 .ssb .sol-stats{margin-top:14px}
 .sol-star{margin-top:14px}
 .sol-star+.sol-star{margin-top:4px}
-.sol-tries{display:block;font-size:.6875rem;font-weight:400;color:var(--ssb-muted)}
-.sol-total td{font-weight:600;border-top:1px solid var(--ssb-ink)}
-@media(max-width:760px){
-  .sol .ssb-cell{min-width:78px;gap:6px}
-  .sol .ssb-mini{min-width:24px}
+.sol-range{margin-top:10px}
+.sol .sol-main td,.sol .sol-main tbody th{vertical-align:top}
+.sol-rate{min-width:112px;max-width:170px}
+.sol-pct{font:600 1.0625rem var(--mono);white-space:nowrap}
+.sol-pct span{font-size:.75rem;font-weight:400;color:var(--ssb-muted)}
+.sol-rate.sol-top .sol-pct{color:var(--ssb-accent)}
+.sol-sub{font-size:.75rem;line-height:1.5;color:var(--ssb-muted);white-space:nowrap}
+.sol-ci{position:relative;height:8px;margin:7px 0 5px;background:var(--ssb-track)}
+.sol-ci i{position:absolute;inset:0 auto 0 0;background:var(--ssb-functional)}
+.sol-ci b{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:var(--ssb-ink)}
+.sol-top .sol-ci i{background:var(--ssb-unparseable)}
+.sol-top .sol-ci b{background:var(--ssb-accent)}
+.ssb-table tbody th.ssb-m{font:400 .8125rem var(--mono);letter-spacing:0;text-transform:none;color:var(--ssb-ink);padding:12px 8px;border-bottom:1px solid var(--line)}
+.sol .ssb-m small{display:block;font-size:.6875rem;color:var(--ssb-muted)}
+.sol-base .sol-pct,.sol-base .sol-num,.sol-na{color:var(--ssb-muted)}
+.sol-na{font-size:.75rem}
+.sol-aside{margin-top:48px;border:1px dashed var(--ssb-muted);padding:24px}
+.sol-aside .ssb-h3{margin-top:0}
+.sol-tag{display:inline-block;font:500 .6875rem var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--ssb-muted);padding:4px 8px;margin-left:10px;vertical-align:middle}
+.sol .sol-small{max-width:640px}
+@media(max-width:1000px){
   .sol .ssb-table th{letter-spacing:0;font-size:.625rem}
-  .sol .sol-main .ssb-cell{min-width:0}
-  .sol .sol-main th{font-size:.5625rem}
-  .sol-main .ssb-mini{display:none}
+  .sol .ssb-table tbody th.ssb-m{font-size:.75rem}
+  .sol-rate{min-width:0}
   .sol-pair{grid-template-columns:minmax(0,1fr);gap:10px}
+  .sol-aside{padding:18px 14px}
+  .sol-tag{margin:6px 0 0}
+  /* Wide tables become one card per model, with the column name above each value. */
+  .sol-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .sol-cards,.sol-cards tbody{display:block}
+  .sol-cards tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px 18px;padding:16px 0;border-bottom:1px solid var(--ssb-ink)}
+  .sol .sol-cards tbody th.ssb-m{grid-column:1/-1;font-size:.875rem;font-weight:600;padding:0;border:0}
+  .sol .sol-cards td{padding:0;border:0}
+  .sol-cards td[data-label]::before{content:attr(data-label);display:block;margin-bottom:4px;font:500 .6875rem/1.35 var(--mono);color:var(--ssb-muted)}
+  .sol-cards.sol-cards-3 tr{grid-template-columns:1fr 1fr 1fr}
+  .sol .sol-cards .sol-na{display:none}
 }

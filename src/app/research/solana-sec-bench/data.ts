@@ -1,15 +1,20 @@
 import raw from '../../../../data/solana-sec-bench/results.json';
 
-export const DATA = raw;
-export type ModelName = keyof typeof raw.models;
-export type Model = (typeof raw.models)[ModelName];
-export const MODELS = Object.keys(raw.models) as ModelName[];
-export const short = (m: string) => m.split('/').pop() as string;
-export const best = (pick: (m: Model) => number) => Math.max(...MODELS.map(n => pick(DATA.models[n])));
+// A success rate per try, with its 95% interval. All values are copied from RESULTS.md.
+export type Rate = { pct: number; n: number; of: number; low?: number; high?: number; solved?: number; cases?: number };
+export type Metric = 'bugs' | 'false_alarms' | 'patch' | 'single_shot' | 'agentic';
 
-// Headline numbers: the best result by any one model on each task, in cases.
-export const BEST = {
-  find: { n: best(m => m.detect.bugs_found), of: DATA.of.bugs },
-  fix: { n: best(m => m.patch.cases), of: DATA.of.patch },
-  prove: { n: best(m => m.exploit.agentic_cases), of: DATA.of.exploit },
-};
+export const DATA = raw;
+export type Model = (typeof raw.models)['recursivesi/flint'];
+// Ranked models only. Qwen4 hit the token limit on most calls, so it never counts for a best score.
+export const RANKED: [string, Model][] = Object.entries(raw.models);
+export const TOKEN_LIMITED: [string, Model][] = Object.entries(raw.token_limited);
+export const short = (m: string) => m.split('/').pop() as string;
+
+export function best(metric: Exclude<Metric, 'false_alarms'>) {
+  const [name, model] = RANKED.reduce((a, b) => (b[1][metric].n > a[1][metric].n ? b : a));
+  return { model: short(name), ...model[metric] };
+}
+
+// Headline numbers: the best success rate per try by any one ranked model.
+export const BEST = { find: best('bugs'), fix: best('patch'), prove: best('agentic') };
