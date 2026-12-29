@@ -498,11 +498,10 @@ const LARGE = prepare(BIG, true),
   RIGHT = prepare(TR, false);
 
 export function drawMonmouth(g: CanvasRenderingContext2D, t: number) {
-  const BG = '#0d0f13',
-    INK = '#f4f5f3',
-    TEAL = '#5fd6cf';
-  g.fillStyle = BG;
-  g.fillRect(-400, -300, 800, 600);
+  const BG = '#ffffff',
+    INK = '#0d0f13',
+    TEAL = '#0b9aa6';
+  g.clearRect(-400, -300, 800, 600);
   g.save();
   g.scale(0.535, 0.535);
   g.translate(-742, -565);
@@ -548,13 +547,13 @@ export function drawMonmouth(g: CanvasRenderingContext2D, t: number) {
     line(
       Array.from({ length: 31 }, (_, k) => q(k / 30)),
       2.6,
-      '#5fd6cf80',
+      '#0b9aa680',
     );
     g.setLineDash([]);
     for (let k = 0; k < 2; k++) {
       const u = (t * 0.13 + i * 0.23 + k * 0.5) % 1,
         p = q(i % 2 ? 1 - u : u);
-      oval(...p, 14, 14, 0, '#5fd6cf30');
+      oval(...p, 14, 14, 0, '#0b9aa630');
       oval(...p, 5, 5, 0, TEAL);
     }
   }
@@ -722,7 +721,7 @@ export function drawMonmouth(g: CanvasRenderingContext2D, t: number) {
         line(seg, (k % 6 === 0 ? 2.6 : 1.35) * (big ? 1 : 0.8));
       }
     // Textured spots.
-    for (const [x, y, a, b, r] of J.spots) oval(x, y, a, b, r, '#e6e8e6');
+    for (const [x, y, a, b, r] of J.spots) oval(x, y, a, b, r, '#22252b');
     for (const [x, y, a, b, r] of J.spots)
       if (a > (big ? 12 : 10)) {
         g.save();
@@ -738,7 +737,7 @@ export function drawMonmouth(g: CanvasRenderingContext2D, t: number) {
               [o + a * 0.35, v - 1.5],
             ],
             1,
-            '#0d0f1388',
+            '#ffffff88',
           );
         }
         g.restore();

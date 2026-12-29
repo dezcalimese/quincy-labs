@@ -13,7 +13,7 @@ const FLOW = '#1b7f8a38',
   EDGE = '#34060b';
 
 export function drawRedCell(g: CanvasRenderingContext2D, t: number) {
-  g.clearRect(-400, -300, 800, 600); // The page supplies the pale blue background.
+  g.clearRect(-400, -300, 800, 600);
   // Plasma flow behind the cells.
   for (let j = 0; j < 13; j++) {
     const f = (x: number) => -270 + j * 45 + 20 * sin(x * 0.009 + j * 0.45 - t * 0.3) + 9 * sin(x * 0.021 - t * 0.22);
