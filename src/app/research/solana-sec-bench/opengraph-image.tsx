@@ -3,7 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { BEST, DATA } from './data';
 
-export const alt = `Solana Sec Bench, ${DATA.edition}: Finding, fixing and proving are different skills. Best result per task: Find ${BEST.find.n} of ${BEST.find.of}, Fix ${BEST.fix.n} of ${BEST.fix.of}, Prove ${BEST.prove.n} of ${BEST.prove.of} with test feedback, SOL-0002 left out. Small samples. Not a ranking.`;
+const rate = (r: { pct: number; n: number; of: number }) => `${r.pct}% (${r.n} of ${r.of})`;
+export const alt = `Solana Sec Bench, ${DATA.edition}: Finding, fixing and proving are different skills. Best success rate per try: Find ${rate(BEST.find)}, Fix ${rate(BEST.fix)}, Prove ${rate(BEST.prove)} with test feedback, SOL-0002 left out. Small samples. Not a ranking.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -35,14 +36,14 @@ export default async function Image() {
           {STATS.map((s, i) => (
             <div key={s.t} style={{ display: 'flex', flexDirection: 'column', flex: 1, paddingTop: 22, paddingLeft: i ? 28 : 0, borderLeft: i ? `1px solid ${line}` : 'none' }}>
               <div style={{ display: 'flex', alignItems: 'baseline', fontFamily: 'DM Serif Display', fontSize: 80, lineHeight: 1, color: ink }}>
-                {s.n}<span style={{ fontSize: 36, color: muted, marginLeft: 10 }}>{`of ${s.of}${s.star}`}</span>
+                {`${s.pct}%`}<span style={{ fontSize: 36, color: muted, marginLeft: 10 }}>{`${s.n} of ${s.of}${s.star}`}</span>
               </div>
               <div style={{ fontSize: 24, fontWeight: 600, marginTop: 10 }}>{s.t}</div>
             </div>
           ))}
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, color: muted, marginTop: 30 }}>
-          <span>Best result per task, 5 local models. Small samples. Not a ranking.</span>
+          <span>Best success rate per try, by any one model. Small samples. Not a ranking.</span>
           <span>* SOL-0002 left out</span>
         </div>
       </div>

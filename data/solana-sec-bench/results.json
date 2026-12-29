@@ -1,43 +1,72 @@
 {
-  "_source": "Copied from docs/RESULTS.md in Quincy-Labs/solana-sec-bench, 20-case edition (December 2026), GitHub commit aafc34d. Do not edit numbers here without changing RESULTS.md first.",
+  "_source": "Copied from docs/RESULTS.md in Quincy-Labs/solana-sec-bench, 20-case edition (December 2026), GitHub commit e58ffca. Percentages and 95% intervals are copied, not recalculated. Do not edit numbers here without changing RESULTS.md first.",
   "edition": "20 cases · December 2026",
-  "of": { "detect": 20, "bugs": 14, "clean": 6, "patch": 14, "exploit": 13, "tries_per_case": 3, "detect_tries": 60, "bug_tries": 42, "clean_tries": 18, "patch_tries": 42, "exploit_tries": 39 },
-  "totals": { "single_shot": "1/195", "agentic": "17/195", "no_compile_single_shot": 78, "no_compile_agentic": 35 },
   "models": {
+    "recursivesi/flint": {
+      "bugs": { "pct": 60, "n": 25, "of": 42, "low": 32, "high": 82, "solved": 10, "cases": 14 },
+      "false_alarms": { "pct": 89, "n": 16, "of": 18, "low": 38, "high": 99 },
+      "patch": { "pct": 33, "n": 14, "of": 42, "low": 14, "high": 61, "solved": 9, "cases": 14 },
+      "single_shot": { "pct": 3, "n": 1, "of": 39, "low": 0, "high": 30, "solved": 1, "cases": 13 },
+      "agentic": { "pct": 21, "n": 8, "of": 39, "low": 6, "high": 51, "solved": 4, "cases": 13 },
+      "detail": { "right_function": 37, "no_answer": 2, "builds_and_passes": 16, "did_not_build": 11 },
+      "failure_stages": { "no_test": 5, "build": 7, "setup": 2, "execution": 11, "impact": 6, "passed": 8 },
+      "rerun_sol_0002": { "single_shot": 0, "agentic": 2 },
+      "public": { "SOL-0001_detect": 3, "SOL-0001_patch": 1, "SOL-0001_exploit_agentic": 3, "SOL-0002_detect": 2, "SOL-0002_patch": 2, "SOL-0003_detect": 0 },
+      "tokens": { "calls": 327, "input": 1154568, "output": 7016012, "at_limit": 46 }
+    },
     "ornith-1.0-35b-mlx": {
-      "detect": { "cases": 15, "tries": 30, "bugs_found": 9, "bug_tries": 20, "right_function": 29, "clean_passed": 6, "false_alarms": 2, "no_answer": 6 },
-      "patch": { "cases": 7, "tries": 16, "builds_and_passes": 19, "did_not_build": 9 },
-      "exploit": { "single_shot_cases": 0, "single_shot": 0, "agentic_cases": 4, "agentic": 7, "no_compile_single_shot": 5, "no_compile_agentic": 7 },
+      "bugs": { "pct": 48, "n": 20, "of": 42, "low": 23, "high": 73, "solved": 9, "cases": 14 },
+      "false_alarms": { "pct": 11, "n": 2, "of": 18, "low": 1, "high": 62 },
+      "patch": { "pct": 38, "n": 16, "of": 42, "low": 17, "high": 66, "solved": 7, "cases": 14 },
+      "single_shot": { "pct": 0, "n": 0, "of": 39, "low": 0, "high": 27, "solved": 0, "cases": 13 },
+      "agentic": { "pct": 18, "n": 7, "of": 39, "low": 5, "high": 48, "solved": 4, "cases": 13 },
+      "detail": { "right_function": 29, "no_answer": 6, "builds_and_passes": 19, "did_not_build": 9 },
+      "failure_stages": { "no_test": 3, "build": 7, "setup": 8, "execution": 6, "impact": 8, "passed": 7 },
+      "rerun_sol_0002": { "single_shot": 0, "agentic": 3 },
       "public": { "SOL-0001_detect": 2, "SOL-0001_patch": 1, "SOL-0001_exploit_agentic": 2, "SOL-0002_detect": 0, "SOL-0002_patch": 0, "SOL-0003_detect": 1 },
       "tokens": { "calls": 329, "input": 1513350, "output": 4829347, "at_limit": 58 }
     },
     "openai/gpt-oss-20b": {
-      "detect": { "cases": 14, "tries": 35, "bugs_found": 8, "bug_tries": 19, "right_function": 24, "clean_passed": 6, "false_alarms": 2, "no_answer": 0 },
-      "patch": { "cases": 3, "tries": 7, "builds_and_passes": 12, "did_not_build": 26 },
-      "exploit": { "single_shot_cases": 0, "single_shot": 0, "agentic_cases": 1, "agentic": 1, "no_compile_single_shot": 20, "no_compile_agentic": 8 },
+      "bugs": { "pct": 45, "n": 19, "of": 42, "low": 22, "high": 71, "solved": 8, "cases": 14 },
+      "false_alarms": { "pct": 11, "n": 2, "of": 18, "low": 1, "high": 62 },
+      "patch": { "pct": 17, "n": 7, "of": 42, "low": 5, "high": 45, "solved": 3, "cases": 14 },
+      "single_shot": { "pct": 0, "n": 0, "of": 39, "low": 0, "high": 27, "solved": 0, "cases": 13 },
+      "agentic": { "pct": 3, "n": 1, "of": 39, "low": 0, "high": 30, "solved": 1, "cases": 13 },
+      "detail": { "right_function": 24, "no_answer": 0, "builds_and_passes": 12, "did_not_build": 26 },
+      "failure_stages": { "no_test": 4, "build": 8, "setup": 18, "execution": 4, "impact": 4, "passed": 1 },
+      "rerun_sol_0002": { "single_shot": 0, "agentic": 0 },
       "public": { "SOL-0001_detect": 3, "SOL-0001_patch": 3, "SOL-0001_exploit_agentic": 0, "SOL-0002_detect": 0, "SOL-0002_patch": 0, "SOL-0003_detect": 1 },
       "tokens": { "calls": 345, "input": 1415079, "output": 370509, "at_limit": 0 }
     },
-    "recursivesi/flint": {
-      "detect": { "cases": 10, "tries": 25, "bugs_found": 10, "bug_tries": 25, "right_function": 37, "clean_passed": 0, "false_alarms": 16, "no_answer": 2 },
-      "patch": { "cases": 9, "tries": 14, "builds_and_passes": 16, "did_not_build": 11 },
-      "exploit": { "single_shot_cases": 1, "single_shot": 1, "agentic_cases": 4, "agentic": 8, "no_compile_single_shot": 20, "no_compile_agentic": 7 },
-      "public": { "SOL-0001_detect": 3, "SOL-0001_patch": 1, "SOL-0001_exploit_agentic": 3, "SOL-0002_detect": 2, "SOL-0002_patch": 2, "SOL-0003_detect": 0 },
-      "tokens": { "calls": 327, "input": 1154568, "output": 7016012, "at_limit": 46 }
-    },
-    "qwen/qwen4-35b-a3b": {
-      "detect": { "cases": 9, "tries": 19, "bugs_found": 9, "bug_tries": 19, "right_function": 23, "clean_passed": 0, "false_alarms": 0, "no_answer": 18 },
-      "patch": { "cases": 4, "tries": 7, "builds_and_passes": 7, "did_not_build": 1 },
-      "exploit": { "single_shot_cases": 0, "single_shot": 0, "agentic_cases": 0, "agentic": 0, "no_compile_single_shot": 1, "no_compile_agentic": 1 },
-      "public": { "SOL-0001_detect": 3, "SOL-0001_patch": 1, "SOL-0001_exploit_agentic": 0, "SOL-0002_detect": 2, "SOL-0002_patch": 0, "SOL-0003_detect": 0 },
-      "tokens": { "calls": 343, "input": 1318993, "output": 13264527, "at_limit": 290 }
-    },
     "google/gemma-4-26b-a4b": {
-      "detect": { "cases": 7, "tries": 19, "bugs_found": 6, "bug_tries": 18, "right_function": 27, "clean_passed": 1, "false_alarms": 15, "no_answer": 2 },
-      "patch": { "cases": 2, "tries": 3, "builds_and_passes": 12, "did_not_build": 22 },
-      "exploit": { "single_shot_cases": 0, "single_shot": 0, "agentic_cases": 1, "agentic": 1, "no_compile_single_shot": 32, "no_compile_agentic": 12 },
+      "bugs": { "pct": 43, "n": 18, "of": 42, "low": 20, "high": 69, "solved": 6, "cases": 14 },
+      "false_alarms": { "pct": 83, "n": 15, "of": 18, "low": 34, "high": 98 },
+      "patch": { "pct": 7, "n": 3, "of": 42, "low": 1, "high": 35, "solved": 2, "cases": 14 },
+      "single_shot": { "pct": 0, "n": 0, "of": 39, "low": 0, "high": 27, "solved": 0, "cases": 13 },
+      "agentic": { "pct": 3, "n": 1, "of": 39, "low": 0, "high": 30, "solved": 1, "cases": 13 },
+      "detail": { "right_function": 27, "no_answer": 2, "builds_and_passes": 12, "did_not_build": 22 },
+      "failure_stages": { "no_test": 4, "build": 12, "setup": 9, "execution": 9, "impact": 4, "passed": 1 },
+      "rerun_sol_0002": { "single_shot": 0, "agentic": 0 },
       "public": { "SOL-0001_detect": 3, "SOL-0001_patch": 1, "SOL-0001_exploit_agentic": 0, "SOL-0002_detect": 3, "SOL-0002_patch": 0, "SOL-0003_detect": 1 },
       "tokens": { "calls": 344, "input": 3132741, "output": 1869601, "at_limit": 18 }
     }
+  },
+  "token_limited": {
+    "qwen/qwen4-35b-a3b": {
+      "bugs": { "pct": 45, "n": 19, "of": 42, "low": 22, "high": 71, "solved": 9, "cases": 14 },
+      "false_alarms": { "pct": 0, "n": 0, "of": 18, "low": 0, "high": 52 },
+      "patch": { "pct": 17, "n": 7, "of": 42, "low": 5, "high": 45, "solved": 4, "cases": 14 },
+      "single_shot": { "pct": 0, "n": 0, "of": 39, "low": 0, "high": 27, "solved": 0, "cases": 13 },
+      "agentic": { "pct": 0, "n": 0, "of": 39, "low": 0, "high": 27, "solved": 0, "cases": 13 },
+      "detail": { "right_function": 23, "no_answer": 18, "builds_and_passes": 7, "did_not_build": 1 },
+      "failure_stages": { "no_test": 37, "build": 1, "setup": 1, "execution": 0, "impact": 0, "passed": 0 },
+      "rerun_sol_0002": { "single_shot": 0, "agentic": 1 },
+      "public": { "SOL-0001_detect": 3, "SOL-0001_patch": 1, "SOL-0001_exploit_agentic": 0, "SOL-0002_detect": 2, "SOL-0002_patch": 0, "SOL-0003_detect": 0 },
+      "tokens": { "calls": 343, "input": 1318993, "output": 13264527, "at_limit": 290 }
+    }
+  },
+  "baseline_no_bug": {
+    "bugs": { "pct": 0, "n": 0, "of": 42, "solved": 0, "cases": 14 },
+    "false_alarms": { "pct": 0, "n": 0, "of": 18 }
   }
 }
