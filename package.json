@@ -6,7 +6,7 @@
     "dev": "bunx @react-grab/claude-code@latest && next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx,.mjs src"
   },
   "dependencies": {
     "@portabletext/react": "^4.0.3",
