@@ -57,8 +57,17 @@
 .contact-form button {cursor:pointer;border:0;}
 .reading-copy .substack-content {font:inherit;}
 
+/* Home page model. The image and its light layer move together. */
+.hero-art { background: none; align-items: center; }
+.hero-model { position: relative; width: 100%; max-width: 650px; aspect-ratio: 1; animation: model-float 9s ease-in-out infinite alternate paused; }
+.hero-art[data-playing="true"] .hero-model { animation-play-state: running; }
+.hero-art .hero-model img, .hero-model canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; padding: 0; mix-blend-mode: normal; }
+.hero-art:hover .hero-model img { transform: none; }
+@keyframes model-float { from { transform: translateY(6px); } to { transform: translateY(-10px); } }
+
 /* Home page project illustrations. */
 .project-artwork {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: 0;
@@ -72,10 +81,33 @@
   min-height: 0;
   object-fit: contain;
 }
-.project-artwork--monmouth { background: hsl(220 20% 6% / .94); }
-.project-artwork--monmouth img { filter: invert(1); mix-blend-mode: screen; }
-.project-artwork--red-cell { background: hsl(185 75% 90% / .65); }
-.project-artwork--red-cell img { mix-blend-mode: multiply; }
+/* The image stays in the page for screen readers when the canvas covers it. */
+.project-artwork[data-ready="true"] img { opacity: 0; }
+/* The edges fade because the artwork has no background box. */
+.project-artwork canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent), linear-gradient(transparent, black 7%, black 96%, transparent);
+  mask-composite: intersect;
+}
+.art-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--editorial-foreground);
+  opacity: .6;
+  cursor: pointer;
+}
+.art-toggle:hover, .art-toggle:focus-visible { opacity: 1; }
 .project-reverse .project-artwork { grid-column: 2; grid-row: 1; }
 @media (max-width: 700px) {
   .project-reverse .project-artwork { grid-column: 1; grid-row: auto; }
