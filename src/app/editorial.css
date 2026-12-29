@@ -125,3 +125,14 @@
 .sec-bench-list a:hover strong{color:hsl(185 80% 32%)}
 .research-row.sec-bench-row:hover{padding-left:0;background:none}
 .research-row.sec-bench-row p{max-width:none}
+
+/* Home page announcements, below the hero. */
+.update{display:grid;grid-template-columns:1fr 1.1fr;gap:28px 7%;align-items:start;padding:52px 0;border-bottom:1px solid var(--line)}
+.update h2{font:400 clamp(2.7rem,4.7vw,5rem)/1.05 var(--serif);letter-spacing:-.045em;margin:18px 0 0}
+.update p{font-size:1.125rem;line-height:1.75;margin:0 0 22px}
+.update-rates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 16px}
+.update-rates>div{border-top:1px solid var(--line);padding-top:12px}
+.update-rates dt{font-size:.875rem}
+.update-rates dd{font:400 clamp(2rem,3vw,2.75rem)/1.1 var(--serif);margin:4px 0 0}
+.update .update-note{font-size:.875rem;line-height:1.6;color:hsl(20 10% 40%)}
+@media(max-width:700px){.update{grid-template-columns:1fr;padding:40px 0}}
