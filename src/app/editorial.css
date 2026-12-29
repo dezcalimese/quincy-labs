@@ -59,6 +59,7 @@
 
 /* Home page project illustrations. */
 .project-artwork {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: 0;
@@ -76,6 +77,26 @@
 .project-artwork--monmouth img { filter: invert(1); mix-blend-mode: screen; }
 .project-artwork--red-cell { background: hsl(185 75% 90% / .65); }
 .project-artwork--red-cell img { mix-blend-mode: multiply; }
+/* The image stays in the page for screen readers when the canvas covers it. */
+.project-artwork[data-ready="true"] img { opacity: 0; }
+.project-artwork canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.project-artwork button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--editorial-foreground);
+  opacity: .6;
+  cursor: pointer;
+}
+.project-artwork--monmouth button { color: white; }
+.project-artwork button:hover, .project-artwork button:focus-visible { opacity: 1; }
 .project-reverse .project-artwork { grid-column: 2; grid-row: 1; }
 @media (max-width: 700px) {
   .project-reverse .project-artwork { grid-column: 1; grid-row: auto; }
